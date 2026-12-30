@@ -28,7 +28,7 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 ## Version 1 plan, in order
 
 - [x] 1. Project setup, with a tour of what each file does.
-- [ ] 2. A Question type and one generator (dice sums): random parameters,
+- [x] 2. A Question type and one generator (dice sums): random parameters,
       exact answer, and wrong options that each match a specific common mistake.
 - [ ] 3. Tests: check the exact answer against a Monte Carlo simulation, and
       check that all options are distinct.

@@ -1,0 +1,42 @@
+# Probability practice site
+
+A personal site for practising probability. The user knows some React and has
+solid programming basics, but is new to building, testing and deploying a web
+app on their own. Claude writes the code and teaches along the way.
+
+## How to work
+
+- Work in small steps. Before each step, say in 2-3 sentences what we're
+  building and why.
+- After each step, walk through the key code, name the one concept worth
+  remembering, and ask one quick question to check understanding.
+- Then stop and wait for the user before the next step.
+- Commit after each working step with a clear message.
+- Keep it simple: no backend, login or extra libraries unless needed.
+
+## Stack
+
+React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
+
+## Commands
+
+- `npm run dev`: start the local dev server
+- `npm test`: run the tests, re-running on changes (`npm test -- --run` for once)
+- `npm run build`: type-check and build for production
+- `npm run lint`: check for common code problems
+
+## Version 1 plan, in order
+
+- [x] 1. Project setup, with a tour of what each file does.
+- [ ] 2. A Question type and one generator (dice sums): random parameters,
+      exact answer, and wrong options that each match a specific common mistake.
+- [ ] 3. Tests: check the exact answer against a Monte Carlo simulation, and
+      check that all options are distinct.
+- [ ] 4. Quiz screen: the user types an estimate first, then sees the options,
+      then gets an explanation of their specific mistake.
+- [ ] 5. Four more generators: "at least one", Bayes, card draws, expected
+      value. The user writes one of these themselves, and Claude reviews it.
+- [ ] 6. Score and accuracy by topic.
+- [ ] 7. Push to GitHub and deploy, with tests running automatically.
+
+Tick a step off in the same commit that completes it.

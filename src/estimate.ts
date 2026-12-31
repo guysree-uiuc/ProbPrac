@@ -1,7 +1,11 @@
-// Turns what the user typed into a number: "1/6", "0.17" and "17%" all work.
+import type { Unit } from './question.ts'
+
+// Turns what the user typed into a number. "1/6" and "0.17" always work,
+// "17%" works for probabilities, and "$3.50" works for dollars.
 // Returns null if the text isn't one of those.
-export function parseEstimate(text: string): number | null {
-  const trimmed = text.trim()
+export function parseEstimate(text: string, unit: Unit): number | null {
+  let trimmed = text.trim()
+  if (unit === 'dollars') trimmed = trimmed.replace(/^\$\s*/, '')
 
   const asFraction = trimmed.match(/^(\d+)\s*\/\s*(\d+)$/)
   if (asFraction) {
@@ -12,13 +16,17 @@ export function parseEstimate(text: string): number | null {
   const asNumber = trimmed.match(/^(\d+\.?\d*|\.\d+)\s*(%?)$/)
   if (asNumber) {
     const value = Number(asNumber[1])
-    return asNumber[2] === '%' ? value / 100 : value
+    if (asNumber[2] === '') return value
+    return unit === 'probability' ? value / 100 : null
   }
 
   return null
 }
 
-// 0.1388... becomes "13.9%".
-export function formatPercent(value: number): string {
-  return `${Math.round(value * 1000) / 10}%`
+// Probabilities look like "13.9%" and dollars look like "$3.50".
+export function formatValue(value: number, unit: Unit): string {
+  if (unit === 'dollars') return `$${value.toFixed(2)}`
+  const percent = value * 100
+  // Below 1%, keep two meaningful digits so 0.018% doesn't become 0%.
+  return `${Number(percent < 1 ? percent.toPrecision(2) : percent.toFixed(1))}%`
 }

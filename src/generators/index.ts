@@ -1,0 +1,19 @@
+import type { Question } from '../question.ts'
+import { pickOne } from '../random.ts'
+import { generateBayes } from './bayes.ts'
+import { generateCardDraws } from './cardDraws.ts'
+import { generateDiceSum } from './diceSum.ts'
+import { generateExpectedValue } from './expectedValue.ts'
+
+const generators = [
+  generateDiceSum,
+  generateBayes,
+  generateCardDraws,
+  generateExpectedValue,
+]
+
+// Picks a topic at random, then asks its generator for a question.
+export function generateQuestion(): Question {
+  const generate = pickOne(generators)
+  return generate()
+}

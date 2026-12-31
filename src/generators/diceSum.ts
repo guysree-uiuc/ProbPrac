@@ -32,6 +32,7 @@ export function buildDiceSum(sides: number, target: number): Question {
 
   return {
     topic: 'dice-sums',
+    unit: 'probability',
     prompt: `You roll two fair ${sides}-sided dice. What is the probability that they add up to exactly ${target}?`,
     answer,
     explanation: `There are ${sides} × ${sides} = ${outcomes} equally likely rolls, and ${ways} of them add up to ${target}. That gives ${ways}/${outcomes}${answer.den === outcomes ? '' : ` = ${formatFraction(answer)}`}.`,

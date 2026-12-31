@@ -1,7 +1,14 @@
 import type { Fraction } from './fraction.ts'
 
-// Add to this list as we add generators, e.g. 'dice-sums' | 'bayes'.
-export type Topic = 'dice-sums'
+export type Topic =
+  | 'dice-sums'
+  | 'at-least-one'
+  | 'bayes'
+  | 'card-draws'
+  | 'expected-value'
+
+// What the answer measures. It decides how we read estimates and show values.
+export type Unit = 'probability' | 'dollars'
 
 export type WrongOption = {
   value: Fraction
@@ -11,6 +18,7 @@ export type WrongOption = {
 
 export type Question = {
   topic: Topic
+  unit: Unit
   prompt: string
   answer: Fraction
   explanation: string

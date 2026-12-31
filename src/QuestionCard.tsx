@@ -1,7 +1,8 @@
 import { useState, type FormEvent } from 'react'
-import { formatPercent, parseEstimate } from './estimate.ts'
+import { formatValue, parseEstimate } from './estimate.ts'
 import { formatFraction, toNumber, type Fraction } from './fraction.ts'
-import { generateDiceSum } from './generators/diceSum.ts'
+import { generateQuestion } from './generators/index.ts'
+import type { Unit } from './question.ts'
 import { shuffle } from './random.ts'
 
 type Option = {
@@ -9,8 +10,13 @@ type Option = {
   mistake: string | null // null means this is the correct answer
 }
 
+const examples: Record<Unit, string> = {
+  probability: '1/6, 0.17 or 17%',
+  dollars: '7/2, 3.50 or $3.50',
+}
+
 function newRound() {
-  const question = generateDiceSum()
+  const question = generateQuestion()
   const options: Option[] = shuffle([
     { value: question.answer, mistake: null },
     ...question.wrongOptions,
@@ -34,10 +40,10 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
 
   function submitEstimate(event: FormEvent) {
     event.preventDefault() // stop the browser reloading the page
-    const value = parseEstimate(text)
+    const value = parseEstimate(text, question.unit)
     if (value === null) {
-      setError('Type a fraction, decimal or percentage, like 1/6, 0.17 or 17%.')
-    } else if (value > 1) {
+      setError(`Type a number like ${examples[question.unit]}.`)
+    } else if (question.unit === 'probability' && value > 1) {
       setError('A probability can’t be more than 1. For 17 percent, type 17%.')
     } else {
       setError('')
@@ -57,7 +63,7 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
               id="estimate"
               value={text}
               onChange={(event) => setText(event.target.value)}
-              placeholder="1/6, 0.17 or 17%"
+              placeholder={examples[question.unit]}
               autoComplete="off"
               autoFocus
             />
@@ -67,7 +73,7 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
         </form>
       ) : (
         <>
-          <p>Your estimate: {formatPercent(estimate)}</p>
+          <p>Your estimate: {formatValue(estimate, question.unit)}</p>
           <div className="options">
             {options.map((option) => (
               <button
@@ -77,7 +83,7 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
                 disabled={chosen !== null}
                 onClick={() => setChosen(option)}
               >
-                {formatFraction(option.value)} ({formatPercent(toNumber(option.value))})
+                {formatFraction(option.value)} ({formatValue(toNumber(option.value), question.unit)})
                 {chosen !== null && option.mistake === null && ' ✓ correct answer'}
                 {option === chosen && option.mistake !== null && ' ✗ your answer'}
               </button>
@@ -92,8 +98,8 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
           {chosen.mistake !== null && <p>{chosen.mistake}</p>}
           <p>{question.explanation}</p>
           <p>
-            Your estimate was {formatPercent(estimate)}. The exact answer is{' '}
-            {formatPercent(toNumber(question.answer))}.
+            Your estimate was {formatValue(estimate, question.unit)}. The exact answer is{' '}
+            {formatValue(toNumber(question.answer), question.unit)}.
           </p>
           <button type="button" onClick={onNext} autoFocus>
             Next question

@@ -18,3 +18,7 @@ export function fraction(num: number, den: number): Fraction {
 export function formatFraction({ num, den }: Fraction): string {
   return den === 1 ? `${num}` : `${num}/${den}`
 }
+
+export function toNumber({ num, den }: Fraction): number {
+  return num / den
+}

@@ -16,8 +16,7 @@ const allCases = AT_LEAST_ONE_SIDES.flatMap((sides) =>
   ROLL_COUNTS.map((rolls) => [sides, rolls] as const),
 )
 
-// Change describe.skip to describe once you have written the generator.
-describe.skip('at least one', () => {
+describe('at least one', () => {
   test.each(allCases)('%i-sided die, %i rolls: matches a simulation', (sides, rolls) => {
     expectMatchesSimulation(buildAtLeastOne(sides, rolls), () => {
       for (let i = 0; i < rolls; i++) {

@@ -1,25 +1,48 @@
+import { formatFraction, fraction } from '../fraction.ts'
 import type { Question } from '../question.ts'
+import { pickOne } from '../random.ts'
 
 export const AT_LEAST_ONE_SIDES = [4, 6, 8, 10] as const
+// Always fewer rolls than sides. Otherwise the "added the chances" option,
+// rolls/sides, would reach 100% or more and be an obvious giveaway.
 export const ROLL_COUNTS = [2, 3] as const
 
-// YOUR TURN. The question: you roll a fair die several times. What is the
-// probability of rolling the highest number at least once?
-//
-// 1. Fill in buildAtLeastOne. Use diceSum.ts as a model.
-//    Exact answer: 1 minus the chance of never rolling it.
-//    Suggested mistakes for the three wrong options:
-//      - adding the chances: 1/6 + 1/6 for two rolls of a 6-sided die
-//      - stopping at the chance of never rolling it
-//      - finding the chance that every roll is the highest number
-// 2. Fill in generateAtLeastOne with pickOne and the two lists above.
-// 3. In atLeastOne.test.ts, change describe.skip to describe.
-// 4. When the tests pass, add generateAtLeastOne to the list in index.ts.
-
 export function generateAtLeastOne(): Question {
-  throw new Error('Not written yet')
+  const sides = pickOne(AT_LEAST_ONE_SIDES)
+  const rolls = pickOne(ROLL_COUNTS)
+
+  return buildAtLeastOne(sides, rolls)
 }
 
 export function buildAtLeastOne(sides: number, rolls: number): Question {
-  throw new Error(`Not written yet (sides: ${sides}, rolls: ${rolls})`)
+  const outcomes = sides ** rolls
+  // To never roll the highest number, every roll must be one of the others.
+  const neverWays = (sides - 1) ** rolls
+  const atLeastOneWays = outcomes - neverWays
+  const answer = fraction(atLeastOneWays, outcomes)
+
+  // Writes out a power, e.g. "6 × 6".
+  const multiplied = (n: number) => Array(rolls).fill(n).join(' × ')
+
+  return {
+    topic: 'at-least-one',
+    unit: 'probability',
+    prompt: `You roll a fair ${sides}-sided die ${rolls} times. What is the probability of rolling the highest number at least once?`,
+    answer,
+    explanation: `The opposite of "at least once" is "never". There are ${multiplied(sides)} = ${outcomes} equally likely results, and ${multiplied(sides - 1)} = ${neverWays} of them never show the highest number. The other ${outcomes} − ${neverWays} = ${atLeastOneWays} show it at least once, which gives ${formatFraction(answer)}.`,
+    wrongOptions: [
+      {
+        value: fraction(rolls, sides),
+        mistake: `You added 1/${sides} for each of the ${rolls} rolls. That double-counts results where more than one roll is the highest number.`,
+      },
+      {
+        value: fraction(neverWays, outcomes),
+        mistake: `You found the chance of never rolling the highest number. That is the right first step, but you still need to subtract it from 1.`,
+      },
+      {
+        value: fraction(1, outcomes),
+        mistake: `You found the chance that every roll is the highest number. "At least once" also includes results where only some of the rolls are.`,
+      },
+    ],
+  }
 }

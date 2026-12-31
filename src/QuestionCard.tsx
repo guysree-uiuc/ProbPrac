@@ -1,0 +1,105 @@
+import { useState, type FormEvent } from 'react'
+import { formatPercent, parseEstimate } from './estimate.ts'
+import { formatFraction, toNumber, type Fraction } from './fraction.ts'
+import { generateDiceSum } from './generators/diceSum.ts'
+import { shuffle } from './random.ts'
+
+type Option = {
+  value: Fraction
+  mistake: string | null // null means this is the correct answer
+}
+
+function newRound() {
+  const question = generateDiceSum()
+  const options: Option[] = shuffle([
+    { value: question.answer, mistake: null },
+    ...question.wrongOptions,
+  ])
+  return { question, options }
+}
+
+function optionClass(option: Option, chosen: Option | null) {
+  if (chosen === null) return 'option'
+  if (option.mistake === null) return 'option correct'
+  return option === chosen ? 'option wrong' : 'option'
+}
+
+export function QuestionCard({ onNext }: { onNext: () => void }) {
+  // Passing the function itself means it runs once, not on every render.
+  const [{ question, options }] = useState(newRound)
+  const [text, setText] = useState('')
+  const [error, setError] = useState('')
+  const [estimate, setEstimate] = useState<number | null>(null)
+  const [chosen, setChosen] = useState<Option | null>(null)
+
+  function submitEstimate(event: FormEvent) {
+    event.preventDefault() // stop the browser reloading the page
+    const value = parseEstimate(text)
+    if (value === null) {
+      setError('Type a fraction, decimal or percentage, like 1/6, 0.17 or 17%.')
+    } else if (value > 1) {
+      setError('A probability can’t be more than 1. For 17 percent, type 17%.')
+    } else {
+      setError('')
+      setEstimate(value)
+    }
+  }
+
+  return (
+    <article>
+      <h2>{question.prompt}</h2>
+
+      {estimate === null ? (
+        <form onSubmit={submitEstimate}>
+          <label htmlFor="estimate">Your estimate, before you see the options</label>
+          <div className="row">
+            <input
+              id="estimate"
+              value={text}
+              onChange={(event) => setText(event.target.value)}
+              placeholder="1/6, 0.17 or 17%"
+              autoComplete="off"
+              autoFocus
+            />
+            <button type="submit">Show options</button>
+          </div>
+          {error && <p role="alert">{error}</p>}
+        </form>
+      ) : (
+        <>
+          <p>Your estimate: {formatPercent(estimate)}</p>
+          <div className="options">
+            {options.map((option) => (
+              <button
+                key={formatFraction(option.value)}
+                type="button"
+                className={optionClass(option, chosen)}
+                disabled={chosen !== null}
+                onClick={() => setChosen(option)}
+              >
+                {formatFraction(option.value)} ({formatPercent(toNumber(option.value))})
+                {chosen !== null && option.mistake === null && ' ✓ correct answer'}
+                {option === chosen && option.mistake !== null && ' ✗ your answer'}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      {estimate !== null && chosen !== null && (
+        <section>
+          <h3>{chosen.mistake === null ? 'Correct!' : 'Not quite'}</h3>
+          {chosen.mistake !== null && <p>{chosen.mistake}</p>}
+          <p>{question.explanation}</p>
+          <p>
+            Your estimate was {formatPercent(estimate)}. The exact answer is{' '}
+            {formatPercent(toNumber(question.answer))}.
+          </p>
+          <button type="button" onClick={onNext} autoFocus>
+            Next question
+          </button>
+        </section>
+      )}
+    </article>
+  )
+}

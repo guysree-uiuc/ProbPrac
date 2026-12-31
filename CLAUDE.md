@@ -32,7 +32,7 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
       exact answer, and wrong options that each match a specific common mistake.
 - [x] 3. Tests: check the exact answer against a Monte Carlo simulation, and
       check that all options are distinct.
-- [ ] 4. Quiz screen: the user types an estimate first, then sees the options,
+- [x] 4. Quiz screen: the user types an estimate first, then sees the options,
       then gets an explanation of their specific mistake.
 - [ ] 5. Four more generators: "at least one", Bayes, card draws, expected
       value. The user writes one of these themselves, and Claude reviews it.

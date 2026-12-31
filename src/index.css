@@ -13,3 +13,55 @@ main {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+h1 {
+  font-size: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid gray;
+  border-radius: 0.5rem;
+}
+
+button:enabled {
+  cursor: pointer;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.option {
+  text-align: left;
+  color: inherit;
+  background: transparent;
+}
+
+.option:hover:enabled {
+  background: rgb(128 128 128 / 15%);
+}
+
+.option.correct {
+  border-color: green;
+  background: rgb(0 160 0 / 20%);
+}
+
+.option.wrong {
+  border-color: crimson;
+  background: rgb(220 20 60 / 20%);
+}

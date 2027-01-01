@@ -65,3 +65,27 @@ button:enabled {
   border-color: crimson;
   background: rgb(220 20 60 / 20%);
 }
+
+.scoreboard {
+  margin-top: 3rem;
+  border-top: 1px solid gray;
+}
+
+.scoreboard h2 {
+  font-size: 1.1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.4rem 0;
+  text-align: left;
+}
+
+tbody th {
+  font-weight: normal;
+}

@@ -4,6 +4,7 @@ import { formatFraction, toNumber, type Fraction } from './fraction.ts'
 import { generateQuestion } from './generators/index.ts'
 import type { Unit } from './question.ts'
 import { shuffle } from './random.ts'
+import type { Result } from './results.ts'
 
 type Option = {
   value: Fraction
@@ -30,7 +31,12 @@ function optionClass(option: Option, chosen: Option | null) {
   return option === chosen ? 'option wrong' : 'option'
 }
 
-export function QuestionCard({ onNext }: { onNext: () => void }) {
+type Props = {
+  onAnswer: (result: Result) => void
+  onNext: () => void
+}
+
+export function QuestionCard({ onAnswer, onNext }: Props) {
   // Passing the function itself means it runs once, not on every render.
   const [{ question, options }] = useState(newRound)
   const [text, setText] = useState('')
@@ -49,6 +55,11 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
       setError('')
       setEstimate(value)
     }
+  }
+
+  function chooseOption(option: Option) {
+    setChosen(option)
+    onAnswer({ topic: question.topic, correct: option.mistake === null })
   }
 
   return (
@@ -81,7 +92,7 @@ export function QuestionCard({ onNext }: { onNext: () => void }) {
                 type="button"
                 className={optionClass(option, chosen)}
                 disabled={chosen !== null}
-                onClick={() => setChosen(option)}
+                onClick={() => chooseOption(option)}
               >
                 {formatFraction(option.value)} ({formatValue(toNumber(option.value), question.unit)})
                 {chosen !== null && option.mistake === null && ' ✓ correct answer'}

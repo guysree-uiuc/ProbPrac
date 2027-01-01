@@ -36,7 +36,7 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
       then gets an explanation of their specific mistake.
 - [x] 5. Four more generators: "at least one", Bayes, card draws, expected
       value. The user writes one of these themselves, and Claude reviews it.
-- [ ] 6. Score and accuracy by topic.
+- [x] 6. Score and accuracy by topic.
 - [ ] 7. Push to GitHub and deploy, with tests running automatically.
 
 Tick a step off in the same commit that completes it.

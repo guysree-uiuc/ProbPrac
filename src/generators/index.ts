@@ -2,6 +2,7 @@ import type { Question } from '../question.ts'
 import { pickOne } from '../random.ts'
 import { generateAtLeastOne } from './atLeastOne.ts'
 import { generateBayes } from './bayes.ts'
+import { generateBinomial } from './binomial.ts'
 import { generateCardDraws } from './cardDraws.ts'
 import { generateDiceSum } from './diceSum.ts'
 import { generateExpectedValue } from './expectedValue.ts'
@@ -9,6 +10,7 @@ import { generateExpectedValue } from './expectedValue.ts'
 const generators = [
   generateDiceSum,
   generateAtLeastOne,
+  generateBinomial,
   generateBayes,
   generateCardDraws,
   generateExpectedValue,

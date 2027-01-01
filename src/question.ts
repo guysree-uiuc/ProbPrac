@@ -3,6 +3,7 @@ import type { Fraction } from './fraction.ts'
 export type Topic =
   | 'dice-sums'
   | 'at-least-one'
+  | 'binomial'
   | 'bayes'
   | 'card-draws'
   | 'expected-value'
@@ -12,6 +13,7 @@ export type Topic =
 export const TOPIC_NAMES: Record<Topic, string> = {
   'dice-sums': 'Dice sums',
   'at-least-one': 'At least one',
+  binomial: 'Binomial',
   bayes: 'Bayes',
   'card-draws': 'Card draws',
   'expected-value': 'Expected value',

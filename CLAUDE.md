@@ -29,6 +29,8 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 
 - List every realistic mistake in `wrongOptions`, ideally three that come out
   too low and three too high. `pickOptions` chooses three for each question.
+- Keep the numbers small enough to solve by hand in about 90 seconds. The aim
+  is to mirror rapid-fire quant interview tests.
 - Test it with `expectNoPositionPattern`, so the answer can't be guessed from
   its size.
 
@@ -54,3 +56,21 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 - [x] 7. Push to GitHub and deploy, with tests running automatically.
 
 Tick a step off in the same commit that completes it.
+
+## Version 2 plan (proposed, the user may reorder or change it)
+
+Goal: harder and more varied questions, like rapid-fire quant tests.
+
+- [x] 8. Binomial: P(X = x) and P(X < x).
+- [ ] 9. Waiting times: first success on roll n, expected rolls until a six,
+      expected flips until two heads in a row, collecting every type.
+- [ ] 10. Conditional probability: "given at least one is a six", picking
+      between a fair and a biased coin, drawing from two urns.
+- [ ] 11. Expected value puzzles: a die with the option to re-roll, the larger
+      of two dice, expected number of matches.
+- [ ] 12. Counting: committees, arrangements, shared birthdays, nobody gets
+      their own hat.
+- [ ] 13. Random walks and continuous: gambler's ruin, two people meeting,
+      breaking a stick.
+- [ ] 14. Timed mode: 90 seconds per question, and easier numbers in any older
+      question that is too slow by hand.

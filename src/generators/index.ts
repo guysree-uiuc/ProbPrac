@@ -6,6 +6,7 @@ import { generateBinomial } from './binomial.ts'
 import { generateCardDraws } from './cardDraws.ts'
 import { generateConditional } from './conditional.ts'
 import { generateDiceSum } from './diceSum.ts'
+import { generateEvPuzzle } from './evPuzzles.ts'
 import { generateExpectedValue } from './expectedValue.ts'
 import { generateWaitingTime } from './waitingTimes.ts'
 
@@ -17,6 +18,7 @@ const generators = [
   generateConditional,
   generateCardDraws,
   generateExpectedValue,
+  generateEvPuzzle,
   generateWaitingTime,
 ]
 

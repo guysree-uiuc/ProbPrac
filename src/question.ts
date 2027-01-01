@@ -8,6 +8,7 @@ export type Topic =
   | 'conditional'
   | 'card-draws'
   | 'expected-value'
+  | 'ev-puzzles'
   | 'waiting-times'
 
 // The names shown on screen. Record makes TypeScript complain if a topic is
@@ -20,6 +21,7 @@ export const TOPIC_NAMES: Record<Topic, string> = {
   conditional: 'Conditional probability',
   'card-draws': 'Card draws',
   'expected-value': 'Expected value',
+  'ev-puzzles': 'Expected value puzzles',
   'waiting-times': 'Waiting times',
 }
 

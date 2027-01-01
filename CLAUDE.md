@@ -66,7 +66,7 @@ Goal: harder and more varied questions, like rapid-fire quant tests.
       expected flips until two heads in a row, collecting every type.
 - [x] 10. Conditional probability: "given at least one is a six", picking
       between a fair and a biased coin, drawing from two urns.
-- [ ] 11. Expected value puzzles: a die with the option to re-roll, the larger
+- [x] 11. Expected value puzzles: a die with the option to re-roll, the larger
       of two dice, expected number of matches.
 - [ ] 12. Counting: committees, arrangements, shared birthdays, nobody gets
       their own hat.

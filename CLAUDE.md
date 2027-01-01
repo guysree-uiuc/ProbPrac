@@ -25,6 +25,13 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 - `npm run build`: type-check and build for production
 - `npm run lint`: check for common code problems
 
+## Deployment
+
+- Repository: https://github.com/guysree-uiuc/ProbPrac (public)
+- Live site: https://guysree-uiuc.github.io/ProbPrac/
+- Every push to `main` runs `.github/workflows/deploy.yml`: lint, test, build,
+  then deploy. A failure at any point stops the deploy.
+
 ## Version 1 plan, in order
 
 - [x] 1. Project setup, with a tour of what each file does.
@@ -37,6 +44,6 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 - [x] 5. Four more generators: "at least one", Bayes, card draws, expected
       value. The user writes one of these themselves, and Claude reviews it.
 - [x] 6. Score and accuracy by topic.
-- [ ] 7. Push to GitHub and deploy, with tests running automatically.
+- [x] 7. Push to GitHub and deploy, with tests running automatically.
 
 Tick a step off in the same commit that completes it.

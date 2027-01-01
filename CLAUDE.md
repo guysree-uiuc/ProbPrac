@@ -25,6 +25,13 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 - `npm run build`: type-check and build for production
 - `npm run lint`: check for common code problems
 
+## Adding or changing a generator
+
+- List every realistic mistake in `wrongOptions`, ideally three that come out
+  too low and three too high. `pickOptions` chooses three for each question.
+- Test it with `expectNoPositionPattern`, so the answer can't be guessed from
+  its size.
+
 ## Deployment
 
 - Repository: https://github.com/guysree-uiuc/ProbPrac (public)

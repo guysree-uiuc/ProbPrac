@@ -7,7 +7,11 @@ import {
   generateCardDraws,
   type CardGroup,
 } from './cardDraws.ts'
-import { expectDistinctOptions, expectGeneratorIsSafe } from './testHelpers.ts'
+import {
+  expectDistinctOptions,
+  expectGeneratorIsSafe,
+  expectNoPositionPattern,
+} from './testHelpers.ts'
 
 type Card = { rank: number; suit: string } // ranks 11-13 are jack, queen, king
 
@@ -64,4 +68,8 @@ describe.each(allCases)('$draws $name', ({ group, draws }) => {
 
 test('randomly generated questions have distinct options', () => {
   expectGeneratorIsSafe(generateCardDraws)
+})
+
+test('the answer has no predictable position', () => {
+  expectNoPositionPattern(generateCardDraws)
 })

@@ -5,6 +5,7 @@ import {
   expectDistinctOptions,
   expectGeneratorIsSafe,
   expectMatchesSimulation,
+  expectNoPositionPattern,
 } from './testHelpers.ts'
 
 // Every [sides, target] pair the generator can pick: 65 in total.
@@ -28,6 +29,10 @@ describe.each(allCases)('two %i-sided dice adding up to %i', (sides, target) => 
 
 test('randomly generated questions have distinct options', () => {
   expectGeneratorIsSafe(generateDiceSum)
+})
+
+test('the answer has no predictable position', () => {
+  expectNoPositionPattern(generateDiceSum)
 })
 
 test('two 6-sided dice add up to 8 with probability 5/36', () => {

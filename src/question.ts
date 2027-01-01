@@ -32,5 +32,6 @@ export type Question = {
   prompt: string
   answer: Fraction
   explanation: string
+  // Every mistake we know of for this question. pickOptions chooses three.
   wrongOptions: WrongOption[]
 }

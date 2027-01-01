@@ -3,8 +3,6 @@ import type { Question } from '../question.ts'
 import { pickOne } from '../random.ts'
 
 export const ONE_IN = [10, 20, 50, 100] as const
-// No detection rate and false alarm rate here may add up to 100. If they did,
-// the first two wrong options below would be equal.
 export const DETECTION_RATES = [80, 90, 99] as const
 export const FALSE_ALARM_RATES = [2, 5, 8] as const
 
@@ -49,6 +47,22 @@ export function buildBayes(
       {
         value: fraction(truePositives, people),
         mistake: `You found the chance that a person has the condition and tests positive, out of everyone. We already know the test was positive, so divide by the ${positives} positive tests, not all ${people} people.`,
+      },
+      {
+        value: fraction(1, oneIn),
+        mistake: `You gave the chance before the test. A positive result is evidence, so it should raise the probability above 1 in ${oneIn}.`,
+      },
+      {
+        value: fraction(positives, people),
+        mistake: `You found the chance that a random person tests positive. The question is how many of those ${positives} positive tests belong to people with the condition.`,
+      },
+      {
+        value: fraction(falsePositives, positives),
+        mistake: `You found the chance that a positive test is a false alarm. The question asks for the opposite: that the person really has the condition.`,
+      },
+      {
+        value: fraction(100 - falseAlarmRate, 100),
+        mistake: `You subtracted the false alarm rate from 100%. That gives the chance that a healthy person tests negative, which is a different question.`,
       },
     ],
   }

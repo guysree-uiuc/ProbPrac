@@ -43,6 +43,18 @@ export function buildAtLeastOne(sides: number, rolls: number): Question {
         value: fraction(1, outcomes),
         mistake: `You found the chance that every roll is the highest number. "At least once" also includes results where only some of the rolls are.`,
       },
+      {
+        value: fraction(rolls * (sides - 1) ** (rolls - 1), outcomes),
+        mistake: `You found the chance of rolling the highest number exactly once. "At least once" also includes rolling it more than once.`,
+      },
+      {
+        value: fraction(1, sides),
+        mistake: `You gave the chance for a single roll. With ${rolls} rolls you have more chances to get the highest number.`,
+      },
+      {
+        value: fraction(outcomes - 1, outcomes),
+        mistake: `You subtracted the chance that every roll is the highest number. The opposite of "at least once" is "never", so subtract the chance of never rolling it.`,
+      },
     ],
   }
 }

@@ -46,6 +46,18 @@ export function buildExpectedValue(
         value: fraction(others * lowPrize + cutoff * highPrize, sides),
         mistake: `You swapped the probabilities. The $${lowPrize} prize has probability ${cutoff}/${sides}, and the $${highPrize} prize has ${others}/${sides}.`,
       },
+      {
+        value: fraction(others * highPrize, sides),
+        mistake: `You only counted the $${highPrize} prize. ${cutoff === 1 ? 'One' : `The other ${cutoff}`} of the ${sides} rolls ${cutoff === 1 ? 'pays' : 'pay'} $${lowPrize}, so ${cutoff === 1 ? 'it adds' : 'they add'} to the expected value too.`,
+      },
+      {
+        value: fraction(highPrize, 1),
+        mistake: `You gave the most likely prize. Expected value is the average over many games, so the $${lowPrize} prize counts too.`,
+      },
+      {
+        value: fraction(lowPrize + highPrize, 1),
+        mistake: `You added the prizes without using their probabilities. You only win one of them each game, so weight each prize by its chance.`,
+      },
     ],
   }
 }

@@ -1,5 +1,7 @@
 import { expect } from 'vitest'
-import { formatFraction, toNumber } from '../fraction.ts'
+import { formatValue } from '../estimate.ts'
+import { toNumber } from '../fraction.ts'
+import { pickOptions } from '../options.ts'
 import type { Question } from '../question.ts'
 
 const TRIALS = 200_000
@@ -33,10 +35,12 @@ export function expectMatchesSimulation(
 }
 
 export function expectDistinctOptions(question: Question) {
-  const options = [
-    question.answer,
-    ...question.wrongOptions.map((option) => option.value),
-  ].map(formatFraction)
+  const picked = pickOptions(question)
+  expect(picked.filter((option) => option.mistake === null)).toHaveLength(1)
+  // Compare what appears on screen, so two options can't both read "98%".
+  const options = picked.map((option) =>
+    formatValue(toNumber(option.value), question.unit),
+  )
   expect(options).toHaveLength(4)
   // A Set drops duplicates, so it only keeps the same size if there are none.
   expect(new Set(options).size, options.join(', ')).toBe(options.length)
@@ -47,4 +51,23 @@ export function expectGeneratorIsSafe(generate: () => Question) {
   for (let i = 0; i < 2_000; i++) {
     expectDistinctOptions(generate())
   }
+}
+
+// Checks that you can't guess the answer from its size. Position 0 means the
+// answer is the smallest of the four options, and 3 means it is the largest.
+export function expectNoPositionPattern(generate: () => Question) {
+  const questions = 10_000
+  const counts = [0, 0, 0, 0]
+  for (let i = 0; i < questions; i++) {
+    const question = generate()
+    const answer = toNumber(question.answer)
+    const smaller = pickOptions(question).filter(
+      (option) => toNumber(option.value) < answer,
+    )
+    counts[smaller.length]++
+  }
+  // Blind guessing is right 25% of the time. Allow a little more than that,
+  // because some questions don't have enough mistakes on both sides.
+  const shares = counts.map((count) => count / questions)
+  expect(Math.max(...shares), shares.join(', ')).toBeLessThan(0.35)
 }

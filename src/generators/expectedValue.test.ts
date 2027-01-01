@@ -10,6 +10,7 @@ import {
   expectDistinctOptions,
   expectGeneratorIsSafe,
   expectMatchesSimulation,
+  expectNoPositionPattern,
 } from './testHelpers.ts'
 
 const allCases = EV_SIDES.flatMap((sides) =>
@@ -41,4 +42,8 @@ describe.each(allCases)(
 
 test('randomly generated questions have distinct options', () => {
   expectGeneratorIsSafe(generateExpectedValue)
+})
+
+test('the answer has no predictable position', () => {
+  expectNoPositionPattern(generateExpectedValue)
 })

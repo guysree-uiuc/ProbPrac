@@ -49,6 +49,27 @@ export function buildDiceSum(sides: number, target: number): Question {
         value: fraction(unorderedWays, unorderedOutcomes),
         mistake: `You ignored order everywhere, giving ${unorderedOutcomes} pairs, but those pairs are not equally likely. Two different numbers can come up in two orders, so they are twice as likely as a specific double.`,
       },
+      {
+        value: fraction(1, outcomes),
+        mistake: `You counted only one way to make ${target}. There are ${ways}, such as (${low}, ${high}) and (${high}, ${low}).`,
+      },
+      {
+        value: fraction(ways, unorderedOutcomes),
+        mistake: `You counted both orders, like (${low}, ${high}) and (${high}, ${low}), for the rolls that make ${target}, but not for the total. Count the total the same way: ${sides} × ${sides} = ${outcomes} rolls, not ${unorderedOutcomes}.`,
+      },
+      {
+        value: fraction(ways, 2 * sides),
+        mistake: `You added the sides of the dice to get ${2 * sides} rolls. Each result on one die can go with any result on the other, so multiply: ${sides} × ${sides} = ${outcomes}.`,
+      },
+      // Only even sums can be made with a double.
+      ...(target % 2 === 0
+        ? [
+            {
+              value: fraction(ways + 1, outcomes),
+              mistake: `You counted (${target / 2}, ${target / 2}) twice. Swapping the dice in a double gives the same roll, so it counts once.`,
+            },
+          ]
+        : []),
     ],
   }
 }

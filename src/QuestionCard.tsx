@@ -1,15 +1,10 @@
 import { useState, type FormEvent } from 'react'
 import { formatValue, parseEstimate } from './estimate.ts'
-import { formatFraction, toNumber, type Fraction } from './fraction.ts'
+import { formatFraction, toNumber } from './fraction.ts'
 import { generateQuestion } from './generators/index.ts'
+import { pickOptions, type Option } from './options.ts'
 import type { Unit } from './question.ts'
-import { shuffle } from './random.ts'
 import type { Result } from './results.ts'
-
-type Option = {
-  value: Fraction
-  mistake: string | null // null means this is the correct answer
-}
 
 const examples: Record<Unit, string> = {
   probability: '1/6, 0.17 or 17%',
@@ -18,11 +13,7 @@ const examples: Record<Unit, string> = {
 
 function newRound() {
   const question = generateQuestion()
-  const options: Option[] = shuffle([
-    { value: question.answer, mistake: null },
-    ...question.wrongOptions,
-  ])
-  return { question, options }
+  return { question, options: pickOptions(question) }
 }
 
 function optionClass(option: Option, chosen: Option | null) {

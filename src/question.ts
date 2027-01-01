@@ -5,6 +5,7 @@ export type Topic =
   | 'at-least-one'
   | 'binomial'
   | 'bayes'
+  | 'conditional'
   | 'card-draws'
   | 'expected-value'
   | 'waiting-times'
@@ -16,6 +17,7 @@ export const TOPIC_NAMES: Record<Topic, string> = {
   'at-least-one': 'At least one',
   binomial: 'Binomial',
   bayes: 'Bayes',
+  conditional: 'Conditional probability',
   'card-draws': 'Card draws',
   'expected-value': 'Expected value',
   'waiting-times': 'Waiting times',

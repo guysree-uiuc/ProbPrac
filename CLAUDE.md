@@ -64,7 +64,7 @@ Goal: harder and more varied questions, like rapid-fire quant tests.
 - [x] 8. Binomial: P(X = x) and P(X < x).
 - [x] 9. Waiting times: first success on roll n, expected rolls until a six,
       expected flips until two heads in a row, collecting every type.
-- [ ] 10. Conditional probability: "given at least one is a six", picking
+- [x] 10. Conditional probability: "given at least one is a six", picking
       between a fair and a biased coin, drawing from two urns.
 - [ ] 11. Expected value puzzles: a die with the option to re-roll, the larger
       of two dice, expected number of matches.

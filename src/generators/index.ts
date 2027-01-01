@@ -4,6 +4,7 @@ import { generateAtLeastOne } from './atLeastOne.ts'
 import { generateBayes } from './bayes.ts'
 import { generateBinomial } from './binomial.ts'
 import { generateCardDraws } from './cardDraws.ts'
+import { generateConditional } from './conditional.ts'
 import { generateDiceSum } from './diceSum.ts'
 import { generateExpectedValue } from './expectedValue.ts'
 import { generateWaitingTime } from './waitingTimes.ts'
@@ -13,6 +14,7 @@ const generators = [
   generateAtLeastOne,
   generateBinomial,
   generateBayes,
+  generateConditional,
   generateCardDraws,
   generateExpectedValue,
   generateWaitingTime,

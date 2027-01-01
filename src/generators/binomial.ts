@@ -1,3 +1,4 @@
+import { choose } from '../counting.ts'
 import { formatFraction, fraction, type Fraction } from '../fraction.ts'
 import type { Question } from '../question.ts'
 import { pickOne, randomInt } from '../random.ts'
@@ -25,13 +26,6 @@ export function generateLessThan(): Question {
   const { win, trials } = pickOne(SETUPS)
   const n = pickOne(trials)
   return buildLessThan(n, win, randomInt(2, n - 1))
-}
-
-// "n choose k": how many ways to pick which k of the n trades win.
-function choose(n: number, k: number): number {
-  let result = 1
-  for (let i = 1; i <= k; i++) result = (result * (n - i + 1)) / i
-  return result
 }
 
 // The numbers both question types need. Every probability is some number of

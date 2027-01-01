@@ -5,6 +5,7 @@ import { generateBayes } from './bayes.ts'
 import { generateBinomial } from './binomial.ts'
 import { generateCardDraws } from './cardDraws.ts'
 import { generateConditional } from './conditional.ts'
+import { generateCounting } from './counting.ts'
 import { generateDiceSum } from './diceSum.ts'
 import { generateEvPuzzle } from './evPuzzles.ts'
 import { generateExpectedValue } from './expectedValue.ts'
@@ -20,6 +21,7 @@ const generators = [
   generateExpectedValue,
   generateEvPuzzle,
   generateWaitingTime,
+  generateCounting,
 ]
 
 // Picks a topic at random, then asks its generator for a question.

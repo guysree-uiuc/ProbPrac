@@ -1,6 +1,6 @@
 import { expect } from 'vitest'
 import { formatValue } from '../estimate.ts'
-import { toNumber } from '../fraction.ts'
+import { fraction, toNumber, type Fraction } from '../fraction.ts'
 import { pickOptions } from '../options.ts'
 import type { Question } from '../question.ts'
 
@@ -70,4 +70,33 @@ export function expectNoPositionPattern(generate: () => Question) {
   // because some questions don't have enough mistakes on both sides.
   const shares = counts.map((count) => count / questions)
   expect(Math.max(...shares), shares.join(', ')).toBeLessThan(0.35)
+}
+
+// ---- Listing every outcome, for exact checks ----
+
+// The numbers 1, 2, ..., count.
+export const upTo = (count: number) => Array.from({ length: count }, (_, i) => i + 1)
+
+// Every possible result of rolling a die this many times.
+export function everyRoll(sides: number, rolls: number): number[][] {
+  if (rolls === 0) return [[]]
+  return everyRoll(sides, rolls - 1).flatMap((before) =>
+    upTo(sides).map((roll) => [...before, roll]),
+  )
+}
+
+// Every order of these items, which must all be different.
+export function everyOrder(items: number[]): number[][] {
+  if (items.length === 0) return [[]]
+  return items.flatMap((first) =>
+    everyOrder(items.filter((item) => item !== first)).map((rest) => [first, ...rest]),
+  )
+}
+
+// The definition of expected value when every outcome is equally likely.
+export function averageOf<T>(outcomes: T[], value: (outcome: T) => number): Fraction {
+  return fraction(
+    outcomes.reduce((total, outcome) => total + value(outcome), 0),
+    outcomes.length,
+  )
 }

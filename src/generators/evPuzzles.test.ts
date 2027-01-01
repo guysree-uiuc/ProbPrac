@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest'
-import { fraction, toNumber, type Fraction } from '../fraction.ts'
+import { toNumber } from '../fraction.ts'
 import {
   buildColourChanges,
   buildDifference,
@@ -26,36 +26,14 @@ import {
   ROLLS_ALLOWED,
 } from './evPuzzles.ts'
 import {
+  averageOf,
+  everyOrder,
+  everyRoll,
   expectDistinctOptions,
   expectGeneratorIsSafe,
   expectNoPositionPattern,
+  upTo,
 } from './testHelpers.ts'
-
-// The numbers 1, 2, ..., count.
-const upTo = (count: number) => Array.from({ length: count }, (_, i) => i + 1)
-
-// Every possible result of rolling a die this many times.
-function everyRoll(sides: number, rolls: number): number[][] {
-  if (rolls === 0) return [[]]
-  return everyRoll(sides, rolls - 1).flatMap((before) =>
-    upTo(sides).map((roll) => [...before, roll]),
-  )
-}
-
-function everyOrder(items: number[]): number[][] {
-  if (items.length === 0) return [[]]
-  return items.flatMap((first) =>
-    everyOrder(items.filter((item) => item !== first)).map((rest) => [first, ...rest]),
-  )
-}
-
-// The definition of expected value when every outcome is equally likely.
-function averageOf<T>(outcomes: T[], value: (outcome: T) => number): Fraction {
-  return fraction(
-    outcomes.reduce((total, outcome) => total + value(outcome), 0),
-    outcomes.length,
-  )
-}
 
 // How many neighbours in the list differ.
 const changes = (row: boolean[]) => row.slice(1).filter((card, i) => card !== row[i]).length

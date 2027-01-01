@@ -68,7 +68,7 @@ Goal: harder and more varied questions, like rapid-fire quant tests.
       between a fair and a biased coin, drawing from two urns.
 - [x] 11. Expected value puzzles: a die with the option to re-roll, the larger
       of two dice, expected number of matches.
-- [ ] 12. Counting: committees, arrangements, shared birthdays, nobody gets
+- [x] 12. Counting: committees, arrangements, shared birthdays, nobody gets
       their own hat.
 - [ ] 13. Random walks and continuous: gambler's ruin, two people meeting,
       breaking a stick.

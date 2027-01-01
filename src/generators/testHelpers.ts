@@ -56,7 +56,7 @@ export function expectGeneratorIsSafe(generate: () => Question) {
 // Checks that you can't guess the answer from its size. Position 0 means the
 // answer is the smallest of the four options, and 3 means it is the largest.
 export function expectNoPositionPattern(generate: () => Question) {
-  const questions = 10_000
+  const questions = 40_000
   const counts = [0, 0, 0, 0]
   for (let i = 0; i < questions; i++) {
     const question = generate()

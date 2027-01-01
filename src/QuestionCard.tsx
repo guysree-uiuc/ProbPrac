@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { formatValue, parseEstimate } from './estimate.ts'
-import { formatFraction, toNumber } from './fraction.ts'
+import { formatFraction, toNumber, type Fraction } from './fraction.ts'
 import { generateQuestion } from './generators/index.ts'
 import { pickOptions, type Option } from './options.ts'
 import type { Unit } from './question.ts'
@@ -9,11 +9,19 @@ import type { Result } from './results.ts'
 const examples: Record<Unit, string> = {
   probability: '1/6, 0.17 or 17%',
   dollars: '7/2, 3.50 or $3.50',
+  number: '12, 7.5 or 15/2',
 }
 
 function newRound() {
   const question = generateQuestion()
   return { question, options: pickOptions(question) }
+}
+
+// "1/4 (25%)", or just "6" when both halves would say the same thing.
+function optionLabel(value: Fraction, unit: Unit) {
+  const exact = formatFraction(value)
+  const readable = formatValue(toNumber(value), unit)
+  return exact === readable ? exact : `${exact} (${readable})`
 }
 
 function optionClass(option: Option, chosen: Option | null) {
@@ -85,7 +93,7 @@ export function QuestionCard({ onAnswer, onNext }: Props) {
                 disabled={chosen !== null}
                 onClick={() => chooseOption(option)}
               >
-                {formatFraction(option.value)} ({formatValue(toNumber(option.value), question.unit)})
+                {optionLabel(option.value, question.unit)}
                 {chosen !== null && option.mistake === null && ' ✓ correct answer'}
                 {option === chosen && option.mistake !== null && ' ✗ your answer'}
               </button>

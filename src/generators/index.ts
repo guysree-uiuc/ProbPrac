@@ -6,6 +6,7 @@ import { generateBinomial } from './binomial.ts'
 import { generateCardDraws } from './cardDraws.ts'
 import { generateDiceSum } from './diceSum.ts'
 import { generateExpectedValue } from './expectedValue.ts'
+import { generateWaitingTime } from './waitingTimes.ts'
 
 const generators = [
   generateDiceSum,
@@ -14,6 +15,7 @@ const generators = [
   generateBayes,
   generateCardDraws,
   generateExpectedValue,
+  generateWaitingTime,
 ]
 
 // Picks a topic at random, then asks its generator for a question.

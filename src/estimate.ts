@@ -23,9 +23,10 @@ export function parseEstimate(text: string, unit: Unit): number | null {
   return null
 }
 
-// Probabilities look like "13.9%" and dollars look like "$3.50".
+// Probabilities look like "13.9%", dollars like "$3.50", and numbers like "8.33".
 export function formatValue(value: number, unit: Unit): string {
   if (unit === 'dollars') return `$${value.toFixed(2)}`
+  if (unit === 'number') return `${Number(value.toFixed(2))}`
   const percent = value * 100
   // Below 1%, keep two meaningful digits so 0.018% doesn't become 0%.
   return `${Number(percent < 1 ? percent.toPrecision(2) : percent.toFixed(1))}%`

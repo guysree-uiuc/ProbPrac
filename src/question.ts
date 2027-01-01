@@ -7,6 +7,7 @@ export type Topic =
   | 'bayes'
   | 'card-draws'
   | 'expected-value'
+  | 'waiting-times'
 
 // The names shown on screen. Record makes TypeScript complain if a topic is
 // missing here.
@@ -17,10 +18,12 @@ export const TOPIC_NAMES: Record<Topic, string> = {
   bayes: 'Bayes',
   'card-draws': 'Card draws',
   'expected-value': 'Expected value',
+  'waiting-times': 'Waiting times',
 }
 
 // What the answer measures. It decides how we read estimates and show values.
-export type Unit = 'probability' | 'dollars'
+// 'number' is a plain count, such as an average number of rolls.
+export type Unit = 'probability' | 'dollars' | 'number'
 
 export type WrongOption = {
   value: Fraction

@@ -106,7 +106,7 @@ export function buildReroll(sides: number, rolls: number): Question {
 
 // ---- 2. The larger or smaller of two dice ----
 
-export const DIE_SIDES = [4, 6, 8, 10] as const
+export const DIE_SIDES = [4, 5, 6, 8] as const
 export const EXTREMES = ['larger', 'smaller'] as const
 export type Extreme = (typeof EXTREMES)[number]
 
@@ -164,7 +164,7 @@ export function buildExtreme(sides: number, extreme: Extreme): Question {
 
 // ---- 3. The difference between two dice ----
 
-export const DIFFERENCE_SIDES = [4, 5, 6, 8, 10] as const
+export const DIFFERENCE_SIDES = [4, 5, 6, 8] as const
 
 export function generateDifference(): Question {
   return buildDifference(pickOne(DIFFERENCE_SIDES))
@@ -217,7 +217,9 @@ export const DISTINCT_SIDES = [3, 4, 5, 6] as const
 export const DISTINCT_ROLLS = [3, 4] as const
 
 export function generateDistinct(): Question {
-  return buildDistinct(pickOne(DISTINCT_SIDES), pickOne(DISTINCT_ROLLS))
+  const sides = pickOne(DISTINCT_SIDES)
+  // 5 to the power of 4 and 6 to the power of 4 are too slow to do by hand.
+  return buildDistinct(sides, sides > 4 ? 3 : pickOne(DISTINCT_ROLLS))
 }
 
 export function buildDistinct(sides: number, rolls: number): Question {
@@ -252,6 +254,10 @@ export function buildDistinct(sides: number, rolls: number): Question {
       {
         value: fraction(sides + (rolls - 1) * (sides - 1), sides),
         mistake: `You only compared each roll with the one before it. It can also match an earlier one.`,
+      },
+      {
+        value: fraction(sides * (sides ** (rolls - 1) - (sides - 1) ** (rolls - 1)), sides ** (rolls - 1)),
+        mistake: `You stopped one roll early. That is the average for ${rolls - 1} rolls.`,
       },
       {
         value: fraction(Math.min(sides, rolls) + 1, 2),

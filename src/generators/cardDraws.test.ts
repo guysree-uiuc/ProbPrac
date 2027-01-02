@@ -1,12 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import { fraction } from '../fraction.ts'
-import {
-  buildCardDraws,
-  CARD_GROUPS,
-  DRAWS,
-  generateCardDraws,
-  type CardGroup,
-} from './cardDraws.ts'
+import { buildCardDraws, CARD_DRAWS, generateCardDraws, type CardDraw } from './cardDraws.ts'
 import {
   expectDistinctOptions,
   expectGeneratorIsSafe,
@@ -15,21 +9,29 @@ import {
 
 type Card = { rank: number; suit: string } // ranks 11-13 are jack, queen, king
 
-const deck = ['hearts', 'diamonds', 'clubs', 'spades'].flatMap((suit) =>
+const fullDeck = ['hearts', 'diamonds', 'clubs', 'spades'].flatMap((suit) =>
   Array.from({ length: 13 }, (_, i): Card => ({ rank: i + 1, suit })),
 )
 
-const belongs: Record<CardGroup['name'], (card: Card) => boolean> = {
+const belongs: Record<string, (card: Card) => boolean> = {
   aces: (card) => card.rank === 1,
   'face cards (jack, queen or king)': (card) => card.rank >= 11,
   hearts: (card) => card.suit === 'hearts',
   'red cards': (card) => card.suit === 'hearts' || card.suit === 'diamonds',
 }
 
+// A small pile takes its red cards from the hearts and the rest from the spades.
+function cardsFor({ size, deck }: CardDraw): Card[] {
+  if (deck === 52) return fullDeck
+  return [
+    ...fullDeck.filter((card) => card.suit === 'hearts').slice(0, size),
+    ...fullDeck.filter((card) => card.suit === 'spades').slice(0, deck - size),
+  ]
+}
+
 // Goes through every possible draw and counts the ones that match. The mistakes
-// here differ by too little for a simulation to tell them apart reliably, and
-// there are few enough draws (132,600 for 3 cards) to simply check them all.
-function countEveryDraw(matches: (card: Card) => boolean, draws: 2 | 3) {
+// here differ by too little for a simulation to tell them apart reliably.
+function countEveryDraw(deck: Card[], matches: (card: Card) => boolean, draws: 2 | 3) {
   let hits = 0
   let total = 0
   for (const a of deck) {
@@ -50,15 +52,12 @@ function countEveryDraw(matches: (card: Card) => boolean, draws: 2 | 3) {
   return fraction(hits, total)
 }
 
-const allCases = CARD_GROUPS.flatMap((group) =>
-  DRAWS.map((draws) => ({ group, draws, name: group.name })),
-)
-
-describe.each(allCases)('$draws $name', ({ group, draws }) => {
-  const question = buildCardDraws(group, draws)
+describe.each(CARD_DRAWS)('$draws $group from $deck', (cardDraw) => {
+  const question = buildCardDraws(cardDraw)
 
   test('answer matches a count of every possible draw', () => {
-    expect(question.answer).toEqual(countEveryDraw(belongs[group.name], draws))
+    const counted = countEveryDraw(cardsFor(cardDraw), belongs[cardDraw.group], cardDraw.draws)
+    expect(question.answer).toEqual(counted)
   })
 
   test('options are all different', () => {

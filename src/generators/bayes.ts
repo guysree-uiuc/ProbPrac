@@ -2,9 +2,10 @@ import { formatFraction, fraction } from '../fraction.ts'
 import type { Question } from '../question.ts'
 import { pickOne } from '../random.ts'
 
-export const ONE_IN = [10, 20, 50, 100] as const
-export const DETECTION_RATES = [80, 90, 99] as const
-export const FALSE_ALARM_RATES = [2, 5, 8] as const
+// Round numbers, so the false alarms are quick to count by hand.
+export const ONE_IN = [5, 10, 20, 25] as const
+export const DETECTION_RATES = [80, 90] as const
+export const FALSE_ALARM_RATES = [5, 10, 20] as const
 
 export function generateBayes(): Question {
   return buildBayes(

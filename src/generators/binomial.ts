@@ -24,7 +24,8 @@ export function generateExactly(): Question {
 
 export function generateLessThan(): Question {
   const { win, trials } = pickOne(SETUPS)
-  const n = pickOne(trials)
+  // These add up several cases, so 5 or more trades is only quick with coins.
+  const n = pickOne(trials.filter((count) => count <= 4 || win.den === 2))
   return buildLessThan(n, win, randomInt(2, n - 1))
 }
 

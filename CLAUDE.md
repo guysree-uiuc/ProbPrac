@@ -30,7 +30,8 @@ React, TypeScript, Vite, Vitest. Progress is saved in localStorage.
 - List every realistic mistake in `wrongOptions`, ideally three that come out
   too low and three too high. `pickOptions` chooses three for each question.
 - Keep the numbers small enough to solve by hand in about 90 seconds. The aim
-  is to mirror rapid-fire quant interview tests.
+  is to mirror rapid-fire quant interview tests. `index.test.ts` rejects any
+  answer with more than 1000 on the bottom.
 - Test it with `expectNoPositionPattern`, so the answer can't be guessed from
   its size.
 
@@ -72,5 +73,5 @@ Goal: harder and more varied questions, like rapid-fire quant tests.
       their own hat.
 - [x] 13. Random walks and continuous: gambler's ruin, two people meeting,
       breaking a stick.
-- [ ] 14. Timed mode: 90 seconds per question, and easier numbers in any older
+- [x] 14. Timed mode: 90 seconds per question, and easier numbers in any older
       question that is too slow by hand.

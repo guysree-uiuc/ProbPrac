@@ -35,6 +35,23 @@ button:enabled {
   cursor: pointer;
 }
 
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.clock {
+  font-size: 1.25rem;
+  font-weight: bold;
+  /* Every digit takes the same width, so the text doesn't jiggle. */
+  font-variant-numeric: tabular-nums;
+}
+
+.clock.low {
+  color: crimson;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

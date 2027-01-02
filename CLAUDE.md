@@ -70,7 +70,7 @@ Goal: harder and more varied questions, like rapid-fire quant tests.
       of two dice, expected number of matches.
 - [x] 12. Counting: committees, arrangements, shared birthdays, nobody gets
       their own hat.
-- [ ] 13. Random walks and continuous: gambler's ruin, two people meeting,
+- [x] 13. Random walks and continuous: gambler's ruin, two people meeting,
       breaking a stick.
 - [ ] 14. Timed mode: 90 seconds per question, and easier numbers in any older
       question that is too slow by hand.

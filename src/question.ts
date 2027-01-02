@@ -11,6 +11,8 @@ export type Topic =
   | 'ev-puzzles'
   | 'waiting-times'
   | 'counting'
+  | 'random-walks'
+  | 'continuous'
 
 // The names shown on screen. Record makes TypeScript complain if a topic is
 // missing here.
@@ -25,6 +27,8 @@ export const TOPIC_NAMES: Record<Topic, string> = {
   'ev-puzzles': 'Expected value puzzles',
   'waiting-times': 'Waiting times',
   counting: 'Counting',
+  'random-walks': 'Random walks',
+  continuous: 'Continuous',
 }
 
 // What the answer measures. It decides how we read estimates and show values.
